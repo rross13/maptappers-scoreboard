@@ -105,6 +105,13 @@ describe("streaks", () => {
       expect(streaks(played, asCivil("2026-11-12")).get("a")).toBe(2);
     });
 
+    it("survives Thanksgiving and Black Friday off", () => {
+      const rows = days("a", ["2026-11-24", "2026-11-25"]);
+      expect(streaks(rows, asCivil("2026-11-30")).get("a")).toBe(2);
+      const played = [...rows, ...days("a", ["2026-11-27", "2026-11-30"])];
+      expect(streaks(played, asCivil("2026-11-30")).get("a")).toBe(3);
+    });
+
     it("has no streak when only weekends were played", () => {
       const rows = days("a", ["2026-09-19", "2026-09-20"]);
       expect(streaks(rows, asCivil("2026-09-20")).has("a")).toBe(false);

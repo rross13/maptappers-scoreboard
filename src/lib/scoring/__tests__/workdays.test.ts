@@ -43,7 +43,16 @@ describe("isWorkday", () => {
     expect(isWorkday(c("2026-11-15"))).toBe(false); // Sunday
     expect(isWorkday(c("2026-11-11"))).toBe(false); // Veterans Day
     expect(isWorkday(c("2026-07-03"))).toBe(false); // observed July 4
-    expect(isWorkday(c("2026-11-27"))).toBe(true); // the day after Thanksgiving isn't federal
+    expect(isWorkday(c("2026-11-25"))).toBe(true); // the day before Thanksgiving
+    expect(isWorkday(c("2026-11-26"))).toBe(false); // Thanksgiving
+    expect(isWorkday(c("2026-11-27"))).toBe(false); // Black Friday
+  });
+
+  it("takes Black Friday as the day after Thanksgiving, not the fourth Friday", () => {
+    // November 1, 2030 is a Friday, so the fourth Friday is the 22nd.
+    expect(isWorkday(c("2030-11-22"))).toBe(true);
+    expect(isWorkday(c("2030-11-28"))).toBe(false);
+    expect(isWorkday(c("2030-11-29"))).toBe(false);
   });
 });
 
@@ -52,6 +61,7 @@ describe("previousWorkday", () => {
     expect(previousWorkday(c("2026-11-16"))).toBe("2026-11-13"); // Mon → Fri
     expect(previousWorkday(c("2026-11-14"))).toBe("2026-11-13"); // Sat → Fri
     expect(previousWorkday(c("2026-11-12"))).toBe("2026-11-10"); // over Veterans Day
+    expect(previousWorkday(c("2026-11-30"))).toBe("2026-11-25"); // over Thanksgiving weekend
     // Over Christmas, a weekend and New Year's observed on a Friday.
     expect(previousWorkday(c("2027-01-03"))).toBe("2026-12-31");
     expect(previousWorkday(c("2026-12-28"))).toBe("2026-12-24");

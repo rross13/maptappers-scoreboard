@@ -48,10 +48,16 @@ export function isFederalHoliday(d: CivilDate): boolean {
   return federalHolidays(year).includes(d) || federalHolidays(year + 1).includes(d);
 }
 
-/** Monday to Friday, excluding observed federal holidays. */
+/** Halda takes the day after Thanksgiving off; it isn't a federal holiday. Not
+ *  always the fourth Friday: when November starts on one, it's the fifth. */
+function isBlackFriday(d: CivilDate): boolean {
+  return addDays(nthWeekday(Number(d.slice(0, 4)), 11, THU, 4), 1) === d;
+}
+
+/** Monday to Friday, excluding observed federal holidays and Black Friday. */
 export function isWorkday(d: CivilDate): boolean {
   const dow = dayOfWeek(d);
-  return dow !== 0 && dow !== 6 && !isFederalHoliday(d);
+  return dow !== 0 && dow !== 6 && !isFederalHoliday(d) && !isBlackFriday(d);
 }
 
 /** The latest workday strictly before `d`. */

@@ -15,7 +15,7 @@ export interface PlayDay {
  * Consecutive workdays, by puzzle date, on which each player logged every daily
  * game, ending today.
  *
- * Weekends and observed federal holidays are skipped entirely: missing one never
+ * Weekends and holidays (`isWorkday`) are skipped entirely: missing one never
  * breaks a streak, and playing one never adds to it. Most of the team only plays
  * on working days.
  *

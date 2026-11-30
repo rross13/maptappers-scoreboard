@@ -134,7 +134,8 @@ limit, not a bug — don't "fix" it by loosening to a constant epsilon.
 `scoring/streaks.ts`: consecutive **workdays** on which a player logged
 **every** daily game, keyed on `puzzle_date` rather than when they submitted,
 ending today. Weekends and the 11 US federal holidays (as observed — a Saturday
-holiday moves to Friday, a Sunday one to Monday; `scoring/workdays.ts`) are
+holiday moves to Friday, a Sunday one to Monday; `scoring/workdays.ts`)
+and Black Friday, which Halda takes off though it isn't federal, are
 skipped outright: missing one never breaks a streak and playing one never adds
 to it, because most of the team only plays on working days. They're computed by
 rule, so there's no yearly list to maintain. An incomplete today doesn't break
