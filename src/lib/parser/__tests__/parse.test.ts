@@ -62,6 +62,25 @@ describe("Krillion", () => {
     expect(b.detail).toEqual(a.detail);
   });
 
+  it("reads the 🤡 \"Too Clever\" tile as part of the tile row", () => {
+    const e = parse("krillion-too-clever-unicode.txt").entries[0];
+    expect(e.score).toBe(500);
+    expect(e.detail).toEqual({
+      kind: "krillion",
+      tiles: [
+        "clown_face",
+        "izakaya_lantern",
+        "izakaya_lantern",
+        "squid",
+        "izakaya_lantern",
+        "izakaya_lantern",
+        "izakaya_lantern",
+      ],
+      infinite: false,
+    });
+    expect(e.sourceText.split("\n")).toHaveLength(4);
+  });
+
   it("survives commentary sharing the anchor's line", () => {
     const e = parse("krillion-inline-commentary.txt").entries[0];
     expect(e.score).toBe(180);

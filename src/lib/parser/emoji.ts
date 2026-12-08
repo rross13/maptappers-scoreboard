@@ -30,6 +30,7 @@ export const EMOJI_TO_SHORTCODE: Record<string, string> = {
   "\u{1F991}": "squid",
   "\u{1F3EE}": "izakaya_lantern",
   "\u{1F31F}": "star2",
+  "\u{1F921}": "clown_face",
   "\u{1F990}": "shrimp",
 
   // Globle header

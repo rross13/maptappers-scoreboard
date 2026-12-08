@@ -2,7 +2,9 @@ import type { Block, GameDefinition, GameParseResult } from "../types";
 import { civilDateIn, dateFromPuzzleNumber, daysBetween } from "../dates";
 import { blockText, issue } from "./helpers";
 
-const TILE = "(?:fish|bubbles|squid|izakaya_lantern|star2|black_large_square)";
+// clown_face is a "Too Clever" answer, worth 15 points. Tiles are display only:
+// the score line is authoritative and is never cross-checked against them.
+const TILE = "(?:fish|bubbles|squid|izakaya_lantern|star2|clown_face|black_large_square)";
 const TILE_ROW = new RegExp(`^(?::${TILE}:){5,9}$`);
 const SCORE = /^(\d{1,4})$/;
 

@@ -48,6 +48,12 @@ describe("breakdownFor", () => {
       ]);
     });
 
+    it("renders the 🤡 tile back as emoji", () => {
+      expect(breakdownFor(detailOf("krillion-too-clever-unicode.txt"), true)?.lines).toEqual([
+        "🤡🏮🏮🦑🏮🏮🏮",
+      ]);
+    });
+
     it("has nothing to show without art — tiles are its only detail", () => {
       expect(breakdownFor(detailOf("krillion-mixed-tiles-unicode.txt"), false)).toBeNull();
       expect(breakdownFor({ kind: "krillion", tiles: [], infinite: false }, true)).toBeNull();
